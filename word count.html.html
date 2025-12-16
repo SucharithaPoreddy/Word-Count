@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word & Character Counter</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: #f3f7ff;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .container {
+            width: 70%;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #344767;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 15px;
+            border: 2px solid #b8c6ff;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            resize: none;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #5b6eff;
+            box-shadow: 0 0 8px rgba(91,110,255,0.3);
+        }
+
+        .stats-box {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: #eef2ff;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .card span {
+            display: block;
+            font-size: 26px;
+            color: #3742fa;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Word & Character Counter Tool</h2>
+
+    <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+
+    <div class="stats-box">
+        <div class="card">Words <span id="words">0</span></div>
+        <div class="card">Characters <span id="chars">0</span></div>
+        <div class="card">Characters (No Spaces) <span id="charsNoSpace">0</span></div>
+        <div class="card">Vowels <span id="vowels">0</span></div>
+        <div class="card">Consonants <span id="consonants">0</span></div>
+        <div class="card">Numbers <span id="numbers">0</span></div>
+        <div class="card">Symbols <span id="symbols">0</span></div>
+    </div>
+</div>
+
+<script>
+    const textInput = document.getElementById("textInput");
+
+    textInput.addEventListener("input", () => {
+        let text = textInput.value;
+
+        // Split into raw words
+        let rawWords = text.trim().split(/\s+/).filter(w => w.length > 0);
+
+        // Remove the word "i" (single letter)
+        let validWords = rawWords.filter(w => w.toLowerCase() !== "i");
+
+        // Word count after filter
+        let words = validWords.length;
+
+        // Characters
+        let chars = text.length;
+
+        // Characters without spaces
+        let charsNoSpace = text.replace(/\s+/g, "").length;
+
+        // Vowels
+        let vowels = (text.match(/[aeiouAEIOU]/g) || []).length;
+
+        // Consonants
+        let consonants = (text.match(/[b-df-hj-np-tv-zB-DF-HJ-NP-TV-Z]/g) || []).length;
+
+        // Numbers
+        let numbers = (text.match(/[0-9]/g) || []).length;
+
+        // Symbols (anything not letter/number/space)
+        let symbols = (text.match(/[^\w\s]/g) || []).length;
+
+        // Update UI
+        document.getElementById("words").textContent = words;
+        document.getElementById("chars").textContent = chars;
+        document.getElementById("charsNoSpace").textContent = charsNoSpace;
+        document.getElementById("vowels").textContent = vowels;
+        document.getElementById("consonants").textContent = consonants;
+        document.getElementById("numbers").textContent = numbers;
+        document.getElementById("symbols").textContent = symbols;
+    });
+</script>
+
+
+</body>
+</html>
